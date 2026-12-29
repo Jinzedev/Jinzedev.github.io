@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1024" height="1024">
+  <!-- macOS Dark Background Squircle -->
+  <rect width="100" height="100" rx="22" fill="#18181b" />
+  
+  <!-- Icon Path -->
+  <g stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- The Central Timeline (Spine) -->
+    <line x1="50" y1="20" x2="50" y2="80" />
+    
+    <!-- Track 1: Audio (C) -->
+    <path d="M 50 20 A 30 30 0 0 0 50 80" />
+    
+    <!-- Track 2: Visuals (F) -->
+    <line x1="50" y1="20" x2="80" y2="20" />
+    <line x1="50" y1="45" x2="70" y2="45" />
+  </g>
+</svg>
