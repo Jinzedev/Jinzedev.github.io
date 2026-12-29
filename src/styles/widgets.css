@@ -1,0 +1,508 @@
+/* ============================================================
+ *  纸感白噪音小电台（Ambient Radio）
+ * ============================================================ */
+.ambient-dock {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1.1rem, 3vw, 2rem);
+  z-index: 48;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.7rem;
+}
+
+.ambient-fab {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--paper-elevated) 90%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--rule);
+  color: var(--ink-muted);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ambient-fab:hover,
+.ambient-fab.is-open {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.ambient-fab.is-playing {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 65%, var(--rule));
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.2),
+    0 0 0 3px var(--accent-soft);
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 14px;
+}
+
+.eq-bar {
+  width: 2.5px;
+  border-radius: 999px;
+  background: currentColor;
+  transition: height 0.2s ease;
+}
+
+.eq-bar.b1 {
+  height: 6px;
+}
+
+.eq-bar.b2 {
+  height: 12px;
+}
+
+.eq-bar.b3 {
+  height: 8px;
+}
+
+.ambient-fab.is-playing .eq-bar.b1 {
+  animation: eqPulse 0.85s ease-in-out infinite;
+}
+
+.ambient-fab.is-playing .eq-bar.b2 {
+  animation: eqPulse 0.68s ease-in-out 0.16s infinite;
+}
+
+.ambient-fab.is-playing .eq-bar.b3 {
+  animation: eqPulse 0.92s ease-in-out 0.3s infinite;
+}
+
+@keyframes eqPulse {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 14px;
+  }
+}
+
+/* 展开的复古混音小盒 */
+.ambient-panel {
+  width: min(310px, calc(100vw - 2rem));
+  padding: 1rem 1.05rem 1.08rem;
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--paper-elevated) 96%, transparent);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow);
+  transform-origin: bottom right;
+  animation: riseIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ambient-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.72rem;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.ambient-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.ambient-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-strong);
+}
+
+.ambient-sub {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.ambient-stop-btn {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--rule));
+  color: var(--accent);
+  transition: background-color 0.2s ease;
+}
+
+.ambient-stop-btn:hover {
+  background: var(--accent-soft);
+}
+
+.ambient-presets {
+  margin-top: 0.78rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.42rem;
+}
+
+.ambient-preset-btn {
+  padding: 0.34rem 0.3rem;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: var(--paper-subtle);
+  font-size: 0.74rem;
+  color: var(--ink);
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.ambient-preset-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ambient-preset-btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.ambient-sliders {
+  margin-top: 0.88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+}
+
+.ambient-row {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.ambient-channel-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  text-align: left;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.ambient-row.is-on .ambient-channel-label,
+.ambient-channel-label:hover {
+  color: var(--ink-strong);
+}
+
+.ambient-symbol {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  width: 14px;
+  text-align: center;
+}
+
+.ambient-range {
+  width: 100%;
+  height: 4px;
+  appearance: none;
+  background: var(--rule);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.ambient-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+  border: 2px solid var(--paper-elevated);
+  box-shadow: 0 0 0 1px var(--rule);
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.ambient-row.is-on .ambient-range::-webkit-slider-thumb,
+.ambient-range:hover::-webkit-slider-thumb {
+  background: var(--accent);
+  transform: scale(1.12);
+}
+
+.ambient-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+  border: 2px solid var(--paper-elevated);
+}
+
+.ambient-row.is-on .ambient-range::-moz-range-thumb {
+  background: var(--accent);
+}
+
+.ambient-pct {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ambient-row.is-on .ambient-pct {
+  color: var(--accent);
+}
+
+/* ============================================================
+ *  赛博灵签弹窗（Cyber Omikuji）
+ * ============================================================ */
+.fortune-modal {
+  position: relative;
+  width: min(640px, 100%);
+  max-height: calc(100vh - 2.5rem);
+  overflow-y: auto;
+  padding: clamp(1.3rem, 3vw, 1.9rem) clamp(1.35rem, 3.5vw, 2.1rem);
+  border-radius: 18px;
+  background: var(--paper-elevated);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow);
+  animation: riseIn 0.22s ease;
+}
+
+.fortune-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 165px) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.fortune-tube-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.fortune-tube-btn {
+  width: 132px;
+  height: 168px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  transition:
+    transform 0.22s ease,
+    color 0.2s ease;
+}
+
+.fortune-tube-btn:hover {
+  transform: translateY(-2px) rotate(-2deg);
+  color: var(--ink-strong);
+}
+
+.fortune-tube-btn svg {
+  width: 100%;
+  height: 100%;
+}
+
+.fortune-tube-btn.is-shaking {
+  animation: tubeShake 0.52s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes tubeShake {
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+  15% {
+    transform: rotate(-14deg) translateY(-6px);
+  }
+  32% {
+    transform: rotate(12deg) translateY(-9px);
+  }
+  50% {
+    transform: rotate(-11deg) translateY(-4px);
+  }
+  68% {
+    transform: rotate(9deg) translateY(-7px);
+  }
+  85% {
+    transform: rotate(-5deg) translateY(-2px);
+  }
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+}
+
+.fortune-tube-hint {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+/* 宣纸签文卡 */
+.fortune-slip {
+  padding: 1.25rem 1.35rem;
+  border-radius: 12px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: inset 0 0 0 4px var(--paper-subtle);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.fortune-slip.is-fading {
+  opacity: 0.35;
+  transform: translateY(4px);
+}
+
+.fortune-slip-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* 朱砂红印章 */
+.fortune-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.16rem 0.62rem;
+  border-radius: 4px;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-reading);
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.14em;
+  transform: rotate(-2deg);
+}
+
+.fortune-no {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ink-muted);
+}
+
+.fortune-slip-title {
+  margin-top: 0.85rem;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--ink-strong);
+}
+
+.fortune-slip-verse {
+  margin-top: 0.45rem;
+  font-size: 0.92rem;
+  line-height: 1.82;
+  color: var(--ink);
+}
+
+.fortune-do-dont {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.fortune-rule-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.rule-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  padding: 0.05rem 0.32rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.rule-badge.is-good {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.rule-badge.is-avoid {
+  background: var(--paper-subtle);
+  border: 1px solid var(--rule);
+  color: var(--ink-muted);
+}
+
+.fortune-actions {
+  margin-top: 1.35rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--rule);
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+/* ============================================================
+ *  实时纸感小钟表
+ * ============================================================ */
+.live-clock-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.85;
+}
+
+/* 回到顶部按钮放到白噪音按钮正上方，避免重叠 */
+.back-to-top {
+  bottom: calc(clamp(1.1rem, 3vw, 2rem) + 48px);
+}
+
+@media (max-width: 640px) {
+  .fortune-stage {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .fortune-tube-btn {
+    width: 108px;
+    height: 136px;
+  }
+}

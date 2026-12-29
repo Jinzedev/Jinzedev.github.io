@@ -1,0 +1,253 @@
+:root {
+  color-scheme: light;
+  --paper: #f5f3ef;
+  --paper-elevated: #fbf9f6;
+  --paper-subtle: rgba(45, 42, 38, 0.045);
+  --ink: #383532;
+  --ink-strong: #1f1d1b;
+  --ink-muted: #7b756d;
+  --accent: #e05a5a;
+  --accent-hover: #bf4347;
+  --accent-soft: rgba(224, 90, 90, 0.12);
+  --rule: rgba(56, 53, 50, 0.14);
+  --shadow: 0 22px 60px rgba(24, 21, 18, 0.14);
+
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-accent: 'Lora', 'Noto Serif SC', Georgia, serif;
+  --font-reading: 'Noto Serif SC', 'Songti SC', 'STSong', 'Source Han Serif SC', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-pixel: 'Silkscreen', var(--font-mono);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #1c1c1e;
+  --paper-elevated: #242427;
+  --paper-subtle: rgba(232, 228, 222, 0.055);
+  --ink: #d4d0ca;
+  --ink-strong: #f0ece6;
+  --ink-muted: #8d8881;
+  --accent: #f7807c;
+  --accent-hover: #ffa39e;
+  --accent-soft: rgba(247, 128, 124, 0.14);
+  --rule: rgba(212, 208, 202, 0.13);
+  --shadow: 0 28px 72px rgba(0, 0, 0, 0.56);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-reading);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+  position: relative;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+/* 柔和纸面颗粒质感叠加 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  -webkit-user-drag: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* 公共台灯组件动画 */
+.table-lamp {
+  position: relative;
+  width: 68px;
+  height: 96px;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+
+.table-lamp svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.table-lamp .lamp-glow {
+  opacity: 0;
+  transform-origin: 44px 56px;
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+}
+
+.table-lamp.is-on .lamp-glow {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.table-lamp .lamp-cord {
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.table-lamp:hover .lamp-cord {
+  transform: translateY(4px);
+}
+
+.table-lamp:active .lamp-cord {
+  transform: translateY(8px);
+}
+
+.table-lamp:hover {
+  color: var(--ink-strong);
+}
+
+/* 通用纸感弹窗遮罩与按钮 */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(14, 14, 16, 0.62);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  animation: fadeIn 0.2s ease;
+}
+
+.sheet-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.58rem 1.2rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #1c1c1e;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.sheet-cta:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.sheet-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.56rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: 0.9rem;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.sheet-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

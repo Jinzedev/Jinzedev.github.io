@@ -5,32 +5,33 @@ on:
     branches:
       - master
 
+permissions:
+  contents: write
+
 jobs:
   deploy-gh-pages:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-
-      - name: nodejs
-        uses: actions/setup-node@v3
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.23.3
         with:
-          node-version: 18
-          cache: yarn
+          node-version: '22'
+          cache: true
+          cache-prune: false
 
-      - name: install
-        run: yarn install --frozen-lockfile
+      - name: Check project
+        run: vp check && vp exec tsc --noEmit
 
-      - name: build
-        env:
-          NODE_OPTIONS: --max_old_space_size=8192
-        run: yarn build
+      - name: Build site
+        run: vp build
 
-      - name: deploy site
+      - name: Deploy to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages
-          folder: build
+          folder: dist
