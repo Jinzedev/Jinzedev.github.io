@@ -17,18 +17,23 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup Vite+
-        uses: voidzero-dev/setup-vp@v1.23.3
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: true
-          cache-prune: false
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Check project
-        run: vp check && vp exec tsc --noEmit
+        run: pnpm exec vp check && pnpm exec tsc --noEmit
 
       - name: Build site
-        run: vp build
+        run: pnpm exec vp build
 
       - name: Deploy to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4
